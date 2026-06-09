@@ -1,0 +1,62 @@
+.hero {
+  /* escopo local: hero sempre escuro */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.75);
+  color: var(--color-text-primary);
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  /* Imagem de fundo — troque --hero-bg-image em variables.css pela URL da foto:
+       --hero-bg-image: url('/images/hero.jpg');
+     O overlay escuro (.hero__overlay) garante legibilidade sobre qualquer foto. */
+  background-image: var(--hero-bg-image);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-color: #0d1218; /* fallback enquanto a foto carrega */
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gradient-hero);
+}
+
+.hero__inner {
+  padding-top: var(--header-height);
+  max-width: 880px;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hero__text {
+  margin-top: var(--space-lg);
+  max-width: 56ch;
+  color: var(--color-text-secondary);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: var(--text-body-lh);
+}
+
+.hero__actions {
+  margin-top: var(--space-xl);
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}

@@ -1,0 +1,46 @@
+import Seo from '@components/ui/Seo'
+import PageHero from '@components/ui/PageHero'
+import LeadForm from '@components/sections/LeadForm'
+import ConsultCTA from '@components/sections/ConsultCTA'
+import { company } from '@utils/constants'
+import './Prices.css'
+
+export default function Prices() {
+  return (
+    <>
+      <Seo
+        title="Prices"
+        description="Every journey is different. Enter your info to get personalized pricing for training at Formula Fitness."
+        path="/prices"
+      />
+      <PageHero
+        eyebrow="Membership"
+        title="Prices"
+        description="Every fitness journey is different, so pricing is tailored to your goals and program. Enter your info below and we'll get you personalized pricing."
+      />
+      <section className="section">
+        <div className="container prices-lead">
+          <div className="prices-lead__info">
+            <h2 className="section-title">Enter Info to Get Prices</h2>
+            <p className="section-subtitle">
+              Tell us a little about yourself and your goals. A fitness professional from our team
+              will reach out with pricing options that fit your needs and budget.
+            </p>
+            <ul className="prices-lead__contact">
+              <li>
+                <span>Phone</span>
+                <a href={company.phoneHref}>{company.phone}</a>
+              </li>
+              <li>
+                <span>Email</span>
+                <a href={`mailto:${company.email}`}>{company.email}</a>
+              </li>
+            </ul>
+          </div>
+          <LeadForm title="Enter your Contact Info" />
+        </div>
+      </section>
+      <ConsultCTA />
+    </>
+  )
+}

@@ -1,0 +1,40 @@
+.inbody__grid {
+  align-items: center;
+}
+
+.inbody__media {
+  display: flex;
+  justify-content: center;
+}
+.inbody__media img {
+  width: 100%;
+  max-width: 440px;
+  object-fit: contain;
+}
+
+.inbody__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.inbody__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.inbody__features li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+.inbody__features svg {
+  color: var(--color-brand);
+  flex-shrink: 0;
+}
+
+.inbody__cta {
+  align-self: flex-start;
+}
